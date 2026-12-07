@@ -9,12 +9,13 @@
 | 内容 | 用途 |
 | --- | --- |
 | `onethingai-media/dist/server.cjs` | 连接器（MCP 服务），真正生成图片和视频的部分 |
+| `onethingai-media/start.cmd` | Windows 上启动连接器用，会自己找到 node.exe |
 | `skills/onethingai-media-generation.zip` | 技能包，可直接在 WorkBuddy 里上传，让它知道什么时候、怎么用连接器 |
 | `onethingai-media/` | 完整插件（连接器 + 技能），供 CodeBuddy 命令行或本地插件市场安装 |
 
 ## 在 WorkBuddy 桌面版安装（推荐）
 
-需要先装好 Node.js 20 或以上：在 PowerShell 里运行 `node -v` 能显示版本号即可，没有的话到 https://nodejs.org 下载 LTS 版。
+需要电脑上有 Node.js 20 或以上。**不要求** `node` 命令能在 PowerShell 里直接用：连接器通过 `start.cmd` 启动，它会自己去常见的安装位置找 `node.exe`（官方安装包、nvm、Volta、scoop、Chocolatey）。完全没装的话，到 https://nodejs.org 下载 LTS 版安装。
 
 ### 第 1 步：把仓库放到电脑上
 
@@ -34,8 +35,8 @@
 {
   "mcpServers": {
     "onethingai": {
-      "command": "node",
-      "args": ["C:\\Users\\<你的用户名>\\onethingai-workbuddy\\onethingai-media\\dist\\server.cjs"],
+      "command": "cmd",
+      "args": ["/c", "C:\\Users\\<你的用户名>\\onethingai-workbuddy\\onethingai-media\\start.cmd"],
       "timeout": 300000
     }
   }
@@ -43,6 +44,12 @@
 ```
 
 如果里面已经有别的连接器，只把 `"onethingai": {...}` 这一段加到 `mcpServers` 里。`timeout` 是 5 分钟，视频生成需要等这么久。保存后确认 `onethingai` 已启用。
+
+如果 `start.cmd` 找不到 Node.js，或者你想指定用哪一个，加一个 `env` 写上 `node.exe` 的完整路径（路径见下面“找到 node.exe”）：
+
+```json
+      "env": { "ONETHINGAI_NODE": "C:\\Program Files\\nodejs\\node.exe" },
+```
 
 ### 第 3 步：上传技能
 
@@ -72,5 +79,10 @@
 
 ## 常见问题
 
-- **连接器显示连接失败**：检查 `args` 里的路径是否存在、`\` 是否写成了 `\\`，以及 `node -v` 是否正常。
+- **连接器显示连接失败**：先检查 `args` 里的路径是否存在，`\` 是否写成了 `\\`。然后在 PowerShell 里手动运行一次：
+  ```
+  & "$env:USERPROFILE\onethingai-workbuddy\onethingai-media\start.cmd"
+  ```
+  没有任何输出、光标停住，说明能正常启动（按 Ctrl+C 退出）；如果显示 `node.exe not found`，就是没找到 Node.js，见下一条。
+- **找到 node.exe**：在 PowerShell 里运行 `where.exe node` 或 `(Get-Command node).Source`（注意 PowerShell 里的 `where` 是别的命令，要写 `where.exe`）。能显示路径的话，把它填到上面的 `ONETHINGAI_NODE`。如果什么都没有，说明没装或者装在了不常见的位置：安装 Node.js 后**重启 WorkBuddy**（它只在启动时读取 PATH），或者用 `Get-ChildItem C:\ -Recurse -Filter node.exe -ErrorAction SilentlyContinue | Select-Object -First 5 FullName` 搜一下。
 - **使用说明、设置项和模型列表**：见主仓库的 README。
