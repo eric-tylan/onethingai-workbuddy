@@ -1,0 +1,76 @@
+# OneThingAI 多媒体生成 · WorkBuddy 版
+
+用 OneThingAI 在 WorkBuddy 里生成和编辑图片、生成视频（OIM、Gemini、Seedream、Seedance、MiniMax、通义万相）。
+
+当前版本见 [VERSION](VERSION)。本仓库的文件由主仓库 [onethingai-plugins](https://github.com/eric-tylan/onethingai-plugins) 生成，请不要直接修改。
+
+## 仓库里有什么
+
+| 内容 | 用途 |
+| --- | --- |
+| `onethingai-media/dist/server.cjs` | 连接器（MCP 服务），真正生成图片和视频的部分 |
+| `skills/onethingai-media-generation.zip` | 技能包，可直接在 WorkBuddy 里上传，让它知道什么时候、怎么用连接器 |
+| `onethingai-media/` | 完整插件（连接器 + 技能），供 CodeBuddy 命令行或本地插件市场安装 |
+
+## 在 WorkBuddy 桌面版安装（推荐）
+
+需要先装好 Node.js 20 或以上：在 PowerShell 里运行 `node -v` 能显示版本号即可，没有的话到 https://nodejs.org 下载 LTS 版。
+
+### 第 1 步：把仓库放到电脑上
+
+任选一种：
+
+- 登录 GitHub 后在本仓库页面点 **Code → Download ZIP**，解压到 `C:\Users\<你的用户名>\`，把文件夹改名为 `onethingai-workbuddy`。
+- 或者用 git（以后更新方便）：
+  ```
+  git clone https://github.com/eric-tylan/onethingai-workbuddy $env:USERPROFILE\onethingai-workbuddy
+  ```
+
+### 第 2 步：添加连接器
+
+左侧 **专家 · 技能 · 连接器 → 连接器 → 自定义连接器 → 添加 MCP**，在打开的配置里填（把 `<你的用户名>` 换成自己的，例如 `admin`）：
+
+```json
+{
+  "mcpServers": {
+    "onethingai": {
+      "command": "node",
+      "args": ["C:\\Users\\<你的用户名>\\onethingai-workbuddy\\onethingai-media\\dist\\server.cjs"],
+      "timeout": 300000
+    }
+  }
+}
+```
+
+如果里面已经有别的连接器，只把 `"onethingai": {...}` 这一段加到 `mcpServers` 里。`timeout` 是 5 分钟，视频生成需要等这么久。保存后确认 `onethingai` 已启用。
+
+### 第 3 步：上传技能
+
+左侧 **专家 · 技能 · 连接器 → 技能 → 添加技能 → 上传技能**，选择 `skills\onethingai-media-generation.zip`。
+
+不装技能也能用，但请求里要说“用 OneThingAI”。
+
+### 第 4 步：设置 API Key
+
+新建任务，说“设置 OneThingAI”。它会创建配置文件并打开，把 API Key 粘贴到 `apiKey` 的引号里保存即可。如果这台电脑以前在 Codex 等应用里设置过，会直接使用已有配置。
+
+然后试试：“生成一张小猫在窗台上晒太阳的图片”。
+
+## 在 CodeBuddy 命令行安装
+
+```
+/plugin marketplace add eric-tylan/onethingai-workbuddy
+/plugin install onethingai-media@onethingai-workbuddy
+/reload-plugins
+```
+
+## 更新
+
+- 用 git 的：在 `onethingai-workbuddy` 文件夹里运行 `git pull`，然后重新上传 `skills` 里的技能包（技能有更新时）。连接器路径不变，不用改。
+- 用 ZIP 的：重新下载解压，覆盖原文件夹。
+- CodeBuddy 命令行：`/plugin marketplace update onethingai-workbuddy`。
+
+## 常见问题
+
+- **连接器显示连接失败**：检查 `args` 里的路径是否存在、`\` 是否写成了 `\\`，以及 `node -v` 是否正常。
+- **使用说明、设置项和模型列表**：见主仓库的 README。
