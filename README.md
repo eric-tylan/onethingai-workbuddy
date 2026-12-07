@@ -15,7 +15,7 @@
 
 ## 在 WorkBuddy 桌面版安装（推荐）
 
-需要电脑上有 Node.js 20 或以上。**不要求** `node` 命令能在 PowerShell 里直接用：连接器通过 `start.cmd` 启动，它会自己去常见的安装位置找 `node.exe`（官方安装包、nvm、Volta、scoop、Chocolatey）。完全没装的话，到 https://nodejs.org 下载 LTS 版安装。
+不需要另外安装 Node.js：连接器通过 `start.cmd` 启动，它会先找电脑上装的 Node.js（PATH、官方安装包、nvm、Volta、scoop、Chocolatey），找不到时就用 WorkBuddy 自带的那份（`%USERPROFILE%\.workbuddy\binaries\node\versions\...\node.exe`）。
 
 ### 第 1 步：把仓库放到电脑上
 
@@ -84,5 +84,5 @@
   & "$env:USERPROFILE\onethingai-workbuddy\onethingai-media\start.cmd"
   ```
   没有任何输出、光标停住，说明能正常启动（按 Ctrl+C 退出）；如果显示 `node.exe not found`，就是没找到 Node.js，见下一条。
-- **找到 node.exe**：在 PowerShell 里运行 `where.exe node` 或 `(Get-Command node).Source`（注意 PowerShell 里的 `where` 是别的命令，要写 `where.exe`）。能显示路径的话，把它填到上面的 `ONETHINGAI_NODE`。如果什么都没有，说明没装或者装在了不常见的位置：安装 Node.js 后**重启 WorkBuddy**（它只在启动时读取 PATH），或者用 `Get-ChildItem C:\ -Recurse -Filter node.exe -ErrorAction SilentlyContinue | Select-Object -First 5 FullName` 搜一下。
+- **找到 node.exe**：在 PowerShell 里运行 `where.exe node` 或 `(Get-Command node).Source`（注意 PowerShell 里的 `where` 是别的命令，要写 `where.exe`）。能显示路径的话，把它填到上面的 `ONETHINGAI_NODE`。如果什么都没有，`start.cmd` 会用 WorkBuddy 自带的 Node.js；仍然报 `node.exe not found` 的话，安装 Node.js 后**重启 WorkBuddy**（它只在启动时读取 PATH），或者用 `Get-ChildItem C:\ -Recurse -Filter node.exe -ErrorAction SilentlyContinue | Select-Object -First 5 FullName` 搜一下。
 - **使用说明、设置项和模型列表**：见主仓库的 README。
