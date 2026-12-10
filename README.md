@@ -67,7 +67,10 @@ Mac：
 
 新建任务，说**设置 OneThingAI**，然后把 API Key 粘贴到打开的配置文件里，保存。在其他应用里设置过的话，这一步会自动跳过。
 
-**使用**：直接说要画什么。WorkBuddy 仍然用了它自带的生图时，在输入框输入 `/` 选 OneThingAI 技能，或在话里说「用 OneThingAI」。
+**使用**：
+
+- 用**自定义模型**（例如通过 CC Switch 接入的模型）时，直接说要画什么，默认就用 OneThingAI。
+- 用 **WorkBuddy 自带的模型**时，WorkBuddy 会优先用它自己的生图。请在话里说「用 OneThingAI 画……」，或在输入框输入 `/` 选 OneThingAI 技能；同一个对话里提过一次之后就会一直用它。
 
 ## CodeBuddy 命令行
 
