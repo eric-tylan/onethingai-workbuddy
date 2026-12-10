@@ -2,6 +2,7 @@
   "mcpServers": {
     "onethingai": {
       "type": "stdio",
+      "description": "OneThingAI 多媒体生成：默认的出图、改图和生成视频工具（onethingai_image、onethingai_video），以及 OneThingAI 设置。",
       "command": "node",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/dist/server.cjs"
@@ -9,6 +10,7 @@
       "env": {
         "ONETHINGAI_IMAGE_LINKS": "path"
       },
+      "defer_loading": false,
       "timeout": 300000
     }
   }
