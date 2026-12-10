@@ -31,6 +31,7 @@ Windows：
       "description": "OneThingAI 多媒体生成：默认的出图、改图和生成视频工具，以及 OneThingAI 设置。",
       "command": "cmd",
       "args": ["/c", "%USERPROFILE%\\onethingai-workbuddy\\onethingai-media\\start.cmd"],
+      "alwaysLoad": true,
       "defer_loading": false,
       "timeout": 300000
     }
@@ -47,6 +48,7 @@ Mac：
       "description": "OneThingAI 多媒体生成：默认的出图、改图和生成视频工具，以及 OneThingAI 设置。",
       "command": "/bin/sh",
       "args": ["-c", "exec /bin/sh \"$HOME/onethingai-workbuddy/onethingai-media/start.sh\""],
+      "alwaysLoad": true,
       "defer_loading": false,
       "timeout": 300000
     }
@@ -54,7 +56,7 @@ Mac：
 }
 ```
 
-- `"defer_loading": false` 让每个新对话一开始就带上 OneThingAI 的工具，不用先提一次。
+- `"alwaysLoad": true` 和 `"defer_loading": false` 让每个新对话一开始就带上 OneThingAI 的工具，不用先提一次。不加的话 WorkBuddy 默认会延迟加载连接器，新对话的第一句话里 AI 看不到它。
 - 如果已经有其他连接器，只把 `"onethingai": {...}` 这一段加进去。
 
 **3. 上传技能**

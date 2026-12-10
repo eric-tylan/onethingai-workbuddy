@@ -10,6 +10,7 @@
       "env": {
         "ONETHINGAI_IMAGE_LINKS": "path"
       },
+      "alwaysLoad": true,
       "defer_loading": false,
       "timeout": 300000
     }
