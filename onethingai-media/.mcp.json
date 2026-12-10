@@ -6,6 +6,9 @@
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/dist/server.cjs"
       ],
+      "env": {
+        "ONETHINGAI_IMAGE_LINKS": "path"
+      },
       "timeout": 300000
     }
   }

@@ -2,6 +2,8 @@
 rem Starts the OneThingAI MCP server. Finds node.exe even when "node" is not on PATH.
 rem Set ONETHINGAI_NODE to the full path of node.exe to choose one yourself.
 setlocal
+rem WorkBuddy shows images from plain paths (C:/...), not file:// URLs.
+if not defined ONETHINGAI_IMAGE_LINKS set "ONETHINGAI_IMAGE_LINKS=path"
 set "SERVER=%~dp0dist\server.cjs"
 set "FOUND="
 if defined ONETHINGAI_NODE if exist "%ONETHINGAI_NODE%" set "FOUND=%ONETHINGAI_NODE%"
