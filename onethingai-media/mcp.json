@@ -12,7 +12,7 @@
       },
       "alwaysLoad": true,
       "defer_loading": false,
-      "timeout": 300000
+      "timeout": 900000
     }
   }
 }
