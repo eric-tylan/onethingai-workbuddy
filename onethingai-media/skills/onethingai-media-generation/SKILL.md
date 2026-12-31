@@ -81,7 +81,7 @@ metadata:
   - `doubao-seedance-2-0-fast-260128`（Seedance 2.0 Fast，默认）、`doubao-seedance-2-0-mini-260615`（Mini，最多 9 图/3 视频/3 音频参考）：480p/720p，4–15 秒。
   - `doubao-seedance-2-0-260128`（Seedance 2.0）：另支持 1080p。
   - `doubao-seedance-2-5-260628`（Seedance 2.5）：480p–1080p，4–30 秒；`draft` 样片模式（低成本 480p 预览，确认后用 `draft_task_id` 生成正式视频）、`omni_reference_task_type`（edit 视频编辑、extend 视频延长）、`seed`、`output_format` mp4/mov。
-  - `MiniMax-H3`：768P/2K，4–15 秒（不支持 -1）；`seed`、`watermark`、`generate_audio`。
+  - `MiniMax-H3`：768P（默认）/2K，4–15 秒（默认 5，不支持 -1）；`seed`、`watermark`、`generate_audio`。
   - `wan3.0-video`（通义万相 Wan 3.0）：480P/720P/1080P，2–30 秒，不支持 21:9；`enable_thinking`、`prompt_extend`；不支持 asset:// 素材，也不能取消任务。
   - 各模型支持的参数不同；不支持的参数插件会直接报错，按报错改正，不要换模型重试付费请求而不告诉用户。
 - 模式（不能混用）：
